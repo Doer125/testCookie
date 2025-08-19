@@ -21,12 +21,11 @@ app.get('/',(req,res)=>{
 
 // Route to set cookie
 app.get('/set-cookie', (req, res) => {
- res.cookie("testCookie", "helloWorld", {
+res.cookie("testCookie", "helloWorld", {
   httpOnly: true,
-  secure: true, // required for HTTPS
-  sameSite: "None", // required for cross-domain
-  domain: ".eagleverse.tech", // root domain so it works on subdomains
-  path: "/", 
+  secure: true,
+  sameSite: "None",
+  path: "/",
   maxAge: 1000 * 60 * 60 * 24 // 1 day
 });
   res.json({ message: 'Cookie set!' });
