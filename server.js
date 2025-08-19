@@ -26,7 +26,8 @@ res.cookie("testCookie", "helloWorld", {
   secure: true,
   sameSite: "None",
   path: "/",
-  maxAge: 1000 * 60 * 60 * 24 // 1 day
+  maxAge: 24 * 60 * 60 * 1000,
+  expires: new Date(Date.now() + 24 * 60 * 60 * 1000)
 });
   res.json({ message: 'Cookie set!' });
 });
